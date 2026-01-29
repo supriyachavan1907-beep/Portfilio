@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supriya Chavan | Future-Ready Developer</title>
+    <meta name="description"
+        content="Portfolio of Supriya Chavan, a BCA student and developer specializing in futuristic web experiences.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Space+Grotesk:wght@300;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="cursor-dot" data-cursor-dot></div>
+    <div class="cursor-outline" data-cursor-outline></div>
+
+    <header class="header">
+        <a href="#" class="logo">Supriya<span class="highlight">.dev</span></a>
+
+        <nav class="navbar">
+            <a href="#home" class="nav-link">Home</a>
+            <a href="#about" class="nav-link">About</a>
+            <a href="#projects" class="nav-link">Projects</a>
+            <a href="#contact" class="nav-link">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+            <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Theme">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+            <a href="https://github.com/supriyachavan1907-beep/" target="_blank" class="github-btn glow-button">
+                <i class="fa-brands fa-github"></i> GitHub
+            </a>
+        </div>
+
+        <div class="hamburger">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <div class="badge">Hello, I'm</div>
+                <h1 class="hero-title">Supriya Chavan</h1>
+                <h2 class="hero-subtitle">Visualizing the <span class="gradient-text">Future</span> of Web.</h2>
+                <p class="hero-description">
+                    2nd Year BCA Student at JSPM University. Passionate about crafting immersive, interactive, and
+                    futuristic digital experiences.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#projects" class="glow-button primary">View Projects</a>
+                    <a href="#contact" class="glow-button secondary">Contact Me</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="glowing-orb"></div>
+                <!-- Logic for 3D or visual element can go here -->
+                <div class="code-card glass">
+                    <div class="code-header">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                    </div>
+                    <pre><code class="language-javascript">
+const developer = {
+  name: "Supriya",
+  role: "BCA Student",
+  skills: ["HTML", "CSS", "JS"],
+  passion: "Creative Coding"
+};
+
+developer.buildFuture();
+                    </code></pre>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about">
+            <h2 class="section-title">About <span class="highlight">Me</span></h2>
+            <div class="about-container">
+                <div class="about-image">
+                    <!-- Placeholder for user image or avatar -->
+                    <div class="avatar-placeholder glass">
+                        <i class="fa-solid fa-user-astronaut"></i>
+                    </div>
+                </div>
+                <div class="about-text glass">
+                    <p>
+                        I am currently pursuing my Bachelor of Computer Applications (BCA) at JSPM University.
+                        My journey in tech is driven by a curiosity to create things that live on the internet.
+                    </p>
+                    <p>
+                        I love bridging the gap between design and engineering. My goal is to build applications that
+                        are scalable and efficient while providing engaging, pixel-perfect user experiences.
+                    </p>
+                    <div class="skills-grid">
+                        <div class="skill-item">HTML5</div>
+                        <div class="skill-item">CSS3</div>
+                        <div class="skill-item">JavaScript</div>
+                        <div class="skill-item">Web Design</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="projects">
+            <h2 class="section-title">Featured <span class="highlight">Projects</span></h2>
+            <div class="projects-grid">
+                <!-- Project 1 -->
+                <article class="project-card glass">
+                    <div class="project-image">
+                        <div class="project-icon"><i class="fa-solid fa-gamepad"></i></div>
+                    </div>
+                    <div class="project-content">
+                        <h3>Tic Tac Toe</h3>
+                        <p>A classic game reimagined with modern logic and a clean interface. Test your strategy skills
+                            against a friend.</p>
+                        <div class="tech-stack">
+                            <span>HTML</span><span>CSS</span><span>JS</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="link-btn">Demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                            <a href="#" class="link-btn">Code <i class="fa-brands fa-github"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 2 -->
+                <article class="project-card glass">
+                    <div class="project-image">
+                        <div class="project-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+                    </div>
+                    <div class="project-content">
+                        <h3>E-Commerce Website</h3>
+                        <p>A functional shopping platform prototype featuring product listings, a cart system, and a
+                            responsive layout.</p>
+                        <div class="tech-stack">
+                            <span>HTML</span><span>CSS</span><span>JS</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="link-btn">Demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                            <a href="#" class="link-btn">Code <i class="fa-brands fa-github"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 3 -->
+                <article class="project-card glass">
+                    <div class="project-image">
+                        <div class="project-icon"><i class="fa-solid fa-music"></i></div>
+                    </div>
+                    <div class="project-content">
+                        <h3>EchoBeat</h3>
+                        <p>A comprehensive music streaming platform with a focus on high-fidelity audio and personalized
+                            user experiences.</p>
+                        <div class="tech-stack">
+                            <span>React</span><span>Node.js</span><span>Express</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="link-btn">Demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                            <a href="#" class="link-btn">Code <i class="fa-brands fa-github"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+
+            </div>
+        </section>
+
+        <section id="contact" class="contact">
+            <h2 class="section-title">Get In <span class="highlight">Touch</span></h2>
+            <div class="contact-container glass">
+                <p>Have a project in mind or just want to say hi? Feel free to connect!</p>
+                <div class="social-links">
+                    <a href="https://github.com/supriyachavan1907-beep/" target="_blank" class="social-btn"><i
+                            class="fa-brands fa-github"></i></a>
+                    <a href="mailto:supriya@example.com" class="social-btn"><i class="fa-solid fa-envelope"></i></a>
+                    <a href="https://www.linkedin.com/in/supriya-chavan-238b43337?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
+                        target="_blank" class="social-btn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+                <a href="mailto:supriya@example.com" class="glow-button primary large">Say Hello</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Supriya Chavan. All rights reserved.</p>
+        <p class="small">Built with <i class="fa-solid fa-heart"></i> and Code.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
