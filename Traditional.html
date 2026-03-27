@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asian Cultural Heritage | Traditions, Food & Dance</title>
+    <meta name="description"
+        content="Explore the traditional clothes, food, dance, and culture of India, South Korea, Japan, and Thailand.">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+            --accent: #f59e0b;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-highlight: rgba(255, 255, 255, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .background-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .blob {
+            position: absolute;
+            filter: blur(100px);
+            opacity: 0.4;
+            animation: float 20s infinite ease-in-out alternate;
+        }
+
+        .blob-1 {
+            top: -10%;
+            left: -10%;
+            width: 50vw;
+            height: 50vw;
+            background: radial-gradient(circle, #7e22ce, transparent 70%);
+        }
+
+        .blob-2 {
+            bottom: -10%;
+            right: -10%;
+            width: 60vw;
+            height: 60vw;
+            background: radial-gradient(circle, #0369a1, transparent 70%);
+            animation-delay: -5s;
+        }
+
+        .blob-3 {
+            top: 40%;
+            left: 40%;
+            width: 40vw;
+            height: 40vw;
+            background: radial-gradient(circle, #b45309, transparent 70%);
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            100% {
+                transform: translate(5%, 5%) scale(1.1);
+            }
+        }
+
+        .glass-nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(13, 17, 23, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--glass-border);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .highlight {
+            color: var(--accent);
+        }
+
+        nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            margin-left: 2rem;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 5vw, 5rem);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, #ffffff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+        }
+
+        .scroll-indicator {
+            margin-top: 3rem;
+            font-size: 2rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            20%,
+            50%,
+            80%,
+            100% {
+                transform: translateY(0);
+            }
+
+            40% {
+                transform: translateY(-20px);
+            }
+
+            60% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .country-section {
+            padding: 6rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .country-header {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .country-header.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .title-wrap {
+            flex: 1;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .title-wrap.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .title-wrap h2 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .title-wrap .subtitle {
+            font-size: 1.2rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        .align-right {
+            text-align: right;
+        }
+
+        .hero-image {
+            flex: 1.5;
+            height: 400px;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            transform: scale(0.95);
+            transition: all 0.8s ease 0.2s;
+        }
+
+        .hero-image.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .hero-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--glass-highlight);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .glass-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            border: 1px solid var(--glass-border);
+        }
+
+        .glass-card p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .glass-card ul {
+            list-style-type: none;
+        }
+
+        .glass-card ul li {
+            margin-bottom: 0.8rem;
+            padding-left: 1.5rem;
+            position: relative;
+            color: #cbd5e1;
+        }
+
+        .glass-card ul li::before {
+            content: "•";
+            color: var(--accent);
+            position: absolute;
+            left: 0;
+            font-size: 1.2rem;
+            line-height: 1;
+        }
+
+        .glass-card ul li strong {
+            color: #fff;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-1 {
+            transition-delay: 0.1s;
+        }
+
+        .delay-2 {
+            transition-delay: 0.2s;
+        }
+
+        .delay-3 {
+            transition-delay: 0.3s;
+        }
+
+        .teaser {
+            padding: 3rem 5%;
+        }
+
+        .glass-banner {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 4rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: scale(0.98);
+            transition: all 0.6s ease;
+        }
+
+        .glass-banner.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .glass-banner h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .glass-banner p {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .badge {
+            position: absolute;
+            top: 2rem;
+            right: -3rem;
+            background: var(--accent);
+            color: #000;
+            padding: 0.5rem 4rem;
+            font-weight: 800;
+            transform: rotate(45deg);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .glass-footer {
+            text-align: center;
+            padding: 3rem;
+            border-top: 1px solid var(--glass-border);
+            margin-top: 4rem;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 900px) {
+
+            .country-header,
+            .country-header.reverse {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 2rem;
+            }
+
+            .align-right {
+                text-align: left;
+            }
+
+            nav {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="background-elements">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <header class="glass-nav">
+        <div class="logo">Heritage<span class="highlight">Asia</span></div>
+        <nav>
+            <a href="#india">India</a>
+            <a href="#korea">South Korea</a>
+            <a href="#japan">Japan</a>
+            <a href="#thailand">Thailand</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Discover Asia's Rich Heritage</h1>
+            <p>A journey through traditional clothes, food, dance, and culture.</p>
+            <div class="scroll-indicator">↓</div>
+        </section>
+
+        <!-- India Section -->
+        <section id="india" class="country-section">
+            <div class="country-header">
+                <div class="title-wrap">
+                    <h2>India 🇮🇳</h2>
+                    <p class="subtitle">A Land of Diversity and Unifying Traditions</p>
+                </div>
+                <div class="hero-image" id="india-img-container">
+                    <img id="india-img"
+                        src="https://upload.wikimedia.org/wikipedia/commons/c/c8/Taj_Mahal_in_March_2004.jpg"
+                        alt="Indian Culture Collage">
+                </div>
+            </div>
+
+            <div class="cards-grid">
+                <div class="glass-card fade-in">
+                    <div class="card-icon">🎭</div>
+                    <h3>Spiritual Storytelling</h3>
+                    <p>Indian dance is divided into Classical and Folk forms, yet both share a common soul:</p>
+                    <ul>
+                        <li><strong>Narrative Expression:</strong> Abhinaya (expressions) and Mudras (gestures) tell
+                            stories from epics.</li>
+                        <li><strong>Rhythmic Foundation:</strong> Deep reliance on complex percussive rhythms like
+                            Tabla.</li>
+                        <li><strong>Communal Celebration:</strong> Tied to agricultural cycles and harvests (e.g., Bihu,
+                            Bhangra).</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card fade-in delay-1">
+                    <div class="card-icon">👘</div>
+                    <h3>Art of the Unstitched</h3>
+                    <img src="C:\Users\Supriya\OneDrive\Pictures\indian.jpg" class="card-image"alt="Indian Traditional Outfit">
+                    <p>Traditional attire defined by use of "unstitched" fabric:</p>
+                    <ul>
+                        <li><strong>The Saree:</strong> Worn in over 80 regional drapes across the country.</li>
+                        <li><strong>Dhoti and Kurta:</strong> Standard formal traditional ensemble for men.</li>
+                        <li><strong>Symbolic Colours:</strong> Red is universally viewed as auspicious for weddings.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="glass-card fade-in delay-2">
+                    <div class="card-icon">🎲</div>
+                    <h3>Strategy and Agility</h3>
+                    <p>Ancient Indian games played nationwide:</p>
+                    <ul>
+                        <li><strong>Tag and Chase:</strong> Kabaddi and Kho-Kho emphasize speed and breath control.</li>
+                        <li><strong>Board Games of Karma:</strong> Pachisi (Ludo ancestor) and Moksha Patam (Snakes &
+                            Ladders).</li>
+                        <li><strong>Street Classics:</strong> Gilli-Danda and Lagori.</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card fade-in delay-3">
+                    <div class="card-icon">🍛</div>
+                    <h3>Science of Spices</h3>
+                    <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=800&q=80" class="card-image"
+                        alt="Indian Thali">
+                    <p>Indian cuisine is unified by culinary philosophies:</p>
+                    <ul>
+                        <li><strong>Staple Harmony:</strong> Grain combined with lentils (Dal) forms the daily meal.
+                        </li>
+                        <li><strong>The Art of Tempering:</strong> Tadka (heating spices in oil/ghee to release
+                            flavors).</li>
+                        <li><strong>Medicinal Ingredients:</strong> Turmeric, ginger, and cumin used based on Ayurveda.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- South Korea Section -->
+        <section id="korea" class="country-section">
+            <div class="country-header reverse">
+                <div class="hero-image" id="korea-img-container">
+                    <img id="korea-img" src="https://images.unsplash.com/photo-1517154421773-0529f29ea451?auto=format&fit=crop&w=800&q=80"
+                        alt="South Korean Culture Collage">
+                </div>
+                <div class="title-wrap align-right">
+                    <h2>South Korea 🇰🇷</h2>
+                    <p class="subtitle">Grace, Balance, and Fermented Delights</p>
+                </div>
+            </div>
+
+            <div class="cards-grid">
+                <div class="glass-card fade-in">
+                    <div class="card-icon">💃</div>
+                    <h3>Korean Dance</h3>
+                    <ul>
+                        <li><strong>Talchum:</strong> Dancers wear masks and act like characters in a story.</li>
+                        <li><strong>Rituals:</strong> Historically used to pray for good harvest and luck.</li>
+                        <li><strong>Fan Dance (Buchaechum):</strong> Uses colorful fans to create flower-like shapes.
+                        </li>
+                        <li>Focus on slow, graceful movements and perfect balance.</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card fade-in delay-1">
+                    <div class="card-icon">🍜</div>
+                    <h3>Korean Food</h3>
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Dolsot-bibimbap.jpg"
+                        class="card-image" alt="Korean Bibimbap">
+                    <ul>
+                        <li><strong>Kimchi:</strong> Fermented for months or years, with 200+ varieties.</li>
+                        <li><strong>Etiquette:</strong> Traditionally do not lift bowls while eating.</li>
+                        <li><strong>Bibimbap:</strong> "Mixed rice" with vegetables, meat, and egg.</li>
+                        <li><strong>Banchan:</strong> Meals include many small delectable side dishes.</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card fade-in delay-2">
+                    <div class="card-icon">🎮</div>
+                    <h3>Traditional Games</h3>
+                    <ul>
+                        <li><strong>Yut Nori:</strong> Popular game played during Seollal using wooden sticks.</li>
+                        <li><strong>Jegichagi:</strong> Keeping a shuttlecock in the air using one's feet.</li>
+                        <li><strong>Tuho:</strong> A game where players throw arrows into a narrow jar.</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card fade-in delay-3">
+                    <div class="card-icon">👘</div>
+                    <h3>Traditional Outfit</h3>
+                    <img src="C:\Users\Supriya\OneDrive\Pictures\ancient-hanbok.png" class="card-image" alt="Korean Hanbok">
+                    <ul>
+                        <li><strong>Hanbok:</strong> The traditional Korean formal dress.</li>
+                        <li><strong>Comfort:</strong> Designed to be loose, allowing easy movement.</li>
+                        <li><strong>Significance:</strong> Colors showed social status and age historically.</li>
+                        <li><strong>Modern Usage:</strong> Worn mostly during festivals (Chuseok) and weddings.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Japan Section -->
+        <section id="japan" class="country-section">
+            <div class="country-header">
+                <div class="title-wrap">
+                    <h2>Japan 🇯🇵</h2>
+                    <p class="subtitle">Harmony, Respect, and Timeless Beauty</p>
+                </div>
+                <div class="hero-image" id="japan-img-container">
+                    <img id="japan-img" src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=800&q=80"
+                        alt="Japanese Culture Collage">
+                </div>
+            </div>
+
+            <div class="cards-grid">
+                <div class="glass-card fade-in">
+                    <div class="card-icon">🎋</div>
+                    <h3>Traditional Dance</h3>
+                    <ul>
+                        <li><strong>Kabuki:</strong> A classical dance-drama known for heavy makeup and elaborate
+                            costumes.</li>
+                        <li><strong>Bon Odori:</strong> A cheerful folk dance performed during Obon to welcome spirits.
+                        </li>
+                        <li><strong>Noh:</strong> A slow, highly stylized mask dance dating back to the 14th century.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="glass-card fade-in delay-1">
+                    <div class="card-icon">🍣</div>
+                    <h3>Japanese Food</h3>
+                    <img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=800&q=80" class="card-image"
+                        alt="Japanese Sushi">
+                    <ul>
+                        <li><strong>Sushi & Sashimi:</strong> The iconic staple of fresh seafood and vinegared rice.
+                        </li>
+                        <li><strong>Ramen:</strong> Wheat noodles served in a savory, rich broth.</li>
+                        <li><strong>Matcha:</strong> Finely milled green tea deeply tied to the traditional tea
+                            ceremony.</li>
+                        <li><strong>Washoku:</strong> Traditional dietary culture emphasizing balance and seasonal
+                            ingredients.</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card fade-in delay-2">
+                    <div class="card-icon">🎯</div>
+                    <h3>Traditional Games</h3>
+                    <ul>
+                        <li><strong>Shogi:</strong> Often called Japanese chess, a highly strategic board game.</li>
+                        <li><strong>Go:</strong> An ancient abstract strategy game of surrounding territory.</li>
+                        <li><strong>Kendama:</strong> A skill toy with a handle and a ball connected by a string.</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card fade-in delay-3">
+                    <div class="card-icon">👘</div>
+                    <h3>Traditional Outfit</h3>
+                    <img src="C:\Users\Supriya\OneDrive\Pictures\Shinto_married_couple.jpg" class="card-image"
+                        alt="Japanese Kimono">
+                    <ul>
+                        <li><strong>Kimono:</strong> The most famous traditional T-shaped, wrapped garment.</li>
+                        <li><strong>Yukata:</strong> A lighter, casual summer kimono made of cotton.</li>
+                        <li><strong>Obi:</strong> The wide, intricate sash tied around the waist over a kimono.</li>
+                        <li><strong>Footwear:</strong> Traditional Geta or Zori sandals worn with Tabi socks.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Thailand Section -->
+        <section id="thailand" class="country-section">
+            <div class="country-header reverse">
+                <div class="hero-image" id="thailand-img-container">
+                    <img id="thailand-img" src="https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=800&q=80"
+                        alt="Thai Culture Collage">
+                </div>
+                <div class="title-wrap align-right">
+                    <h2>Thailand 🇹🇭</h2>
+                    <p class="subtitle">The Land of Smiles and Golden Temples</p>
+                </div>
+            </div>
+
+            <div class="cards-grid">
+                <div class="glass-card fade-in">
+                    <div class="card-icon">🎭</div>
+                    <h3>Traditional Dance</h3>
+                    <ul>
+                        <li><strong>Khon:</strong> An exquisite masked dance depicting the Ramakien (Thai Ramayana).
+                        </li>
+                        <li><strong>Fawn Thai:</strong> A traditional folk dance accompanied by regional folk music.
+                        </li>
+                        <li><strong>Lakhon:</strong> Features graceful hand movements and no masks.</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card fade-in delay-1">
+                    <div class="card-icon">🍲</div>
+                    <h3>Thai Food</h3>
+                    <img src="https://images.unsplash.com/photo-1559314809-0d155014e29e?auto=format&fit=crop&w=800&q=80" class="card-image" alt="Thai Pad Thai">
+                    <ul>
+                        <li><strong>Flavor Harmony:</strong> Perfectly balances sweet, spicy, sour, and salty flavors.
+                        </li>
+                        <li><strong>Tom Yum Goong:</strong> The famous hot and sour prawn soup.</li>
+                        <li><strong>Pad Thai:</strong> Iconic stir-fried rice noodle dish served with peanuts.</li>
+                        <li><strong>Som Tum:</strong> A fiery, crunchy green papaya salad.</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card fade-in delay-2">
+                    <div class="card-icon">🤾</div>
+                    <h3>Traditional Games</h3>
+                    <ul>
+                        <li><strong>Sepak Takraw:</strong> Kick volleyball using a woven rattan ball.</li>
+                        <li><strong>Makruk:</strong> Traditional Thai chess, evolved from the Indian chaturanga.</li>
+                        <li><strong>Muay Thai:</strong> The national martial art.</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card fade-in delay-3">
+                    <div class="card-icon">🧥</div>
+                    <h3>Traditional Outfit</h3>
+                    <img src="C:\Users\Supriya\OneDrive\Pictures\thai.jpg" class="card-image"
+                        alt="Thai Traditional Outfit">
+                    <ul>
+                        <li><strong>Chut Thai:</strong> The formal national costume of Thailand.</li>
+                        <li><strong>Sabai:</strong> A shawl-like garment draped over one shoulder.</li>
+                        <li><strong>Jongkraben:</strong> A lower-body wrap garment resembling loose breeches.</li>
+                        <li><strong>Silk Heritage:</strong> Renowned for intricate mudmee silk weaving.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="glass-footer">
+        <p>&copy; 2026 Asia Heritage Project. Created with ❤️ based on the given cultural guidelines.</p>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in, .hero-image, .glass-banner, .title-wrap').forEach((el) => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+
+</html>
+

@@ -359,19 +359,16 @@ section {
     align-items: center;
 }
 
-.avatar-placeholder {
+.avatar-img {
     width: 300px;
     height: 300px;
     border-radius: 50%;
-    background: linear-gradient(45deg, #1a1a2e, #16213e);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 5rem;
-    color: var(--primary-color);
+    object-fit: cover;
     margin: 0 auto;
+    display: block;
     border: 2px solid var(--glass-border);
     box-shadow: 0 0 30px rgba(0, 242, 255, 0.1);
+    background: linear-gradient(45deg, #1a1a2e, #16213e);
 }
 
 .glass {
@@ -434,21 +431,21 @@ section {
 
 .project-image {
     height: 180px;
+    width: 100%;
     background: linear-gradient(to bottom right, #1a1a2e, #0f0c29);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    position: relative;
+    overflow: hidden;
     border-bottom: 1px solid var(--glass-border);
 }
 
-.project-icon {
-    font-size: 4rem;
-    color: rgba(255, 255, 255, 0.1);
+.project-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
     transition: var(--transition);
 }
 
-.project-card:hover .project-icon {
-    color: var(--primary-color);
+.project-card:hover .project-img {
     transform: scale(1.1);
 }
 
