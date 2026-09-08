@@ -354,21 +354,11 @@ section {
 /* About */
 .about-container {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
+    grid-template-columns: 1fr;
+    gap: 2rem;
     align-items: center;
-}
-
-.avatar-img {
-    width: 300px;
-    height: 300px;
-    border-radius: 50%;
-    object-fit: cover;
-    margin: 0 auto;
-    display: block;
-    border: 2px solid var(--glass-border);
-    box-shadow: 0 0 30px rgba(0, 242, 255, 0.1);
-    background: linear-gradient(45deg, #1a1a2e, #16213e);
+    justify-items: center;
+    width: 100%;
 }
 
 .glass {
@@ -379,6 +369,13 @@ section {
     padding: 2rem;
 }
 
+.about-text {
+    width: 100%;
+    max-width: 800px;
+    text-align: center;
+    margin: 0 auto;
+}
+
 .about-text p {
     margin-bottom: 1.5rem;
     color: var(--text-muted);
@@ -386,6 +383,7 @@ section {
 
 .skills-grid {
     display: flex;
+    justify-content: center;
     gap: 1rem;
     flex-wrap: wrap;
     margin-top: 2rem;
@@ -407,7 +405,6 @@ section {
     border-color: var(--primary-color);
     transform: translateY(-3px);
 }
-
 /* Projects */
 .projects-grid {
     display: grid;
